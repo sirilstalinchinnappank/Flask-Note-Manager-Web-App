@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Notebook Web App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Notebook using Python</h1>
+        
+        <form action="/add" method="POST" class="input-section">
+            <textarea name="note" rows="4" placeholder="Write your note here..." required></textarea>
+            <button type="submit" id="add-btn">✨ Create New Note</button>
+        </form>
+
+        <div id="notes-container">
+            {% for note in notes %}
+            <div class="note">
+                {% if edit_id == note[0] %}
+                <form action="/edit/{{ note[0] }}" method="POST" class="edit-form">
+                    <textarea name="note" required>{{ note[1] }}</textarea>
+                    <div class="actions">
+                        <button type="submit" class="action-btn edit-btn">Save</button>
+                        <a href="/" class="action-btn delete-btn" style="text-align: center;">Cancel</a>
+                    </div>
+                </form>
+                {% else %}
+                <p>{{ note[1] }}</p>
+                <div class="actions">
+                    <a href="/edit/{{ note[0] }}" class="action-btn edit-btn">Edit</a>
+                    <a href="/delete/{{ note[0] }}" class="action-btn delete-btn">Delete</a>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
